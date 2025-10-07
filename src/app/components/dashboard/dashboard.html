@@ -1,0 +1,75 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1 class="dashboard-title">
+          <div class="title-icon">🎮</div>
+          <div class="title-text">
+            <span class="title-main">Game Dashboard</span>
+            <span class="title-sub">Analytics & Insights</span>
+          </div>
+        </h1>
+      </div>
+      <div class="header-actions">
+        <app-theme-toggle></app-theme-toggle>
+        <button class="refresh-btn" (click)="refreshData()" [disabled]="loading">
+          <div class="btn-icon">
+            <i class="icon" [class.spinning]="loading">🔄</i>
+          </div>
+          <span class="btn-text">{{ loading ? 'Refreshing...' : 'Refresh' }}</span>
+        </button>
+        <div class="last-updated">
+          <i class="update-icon">⏰</i>
+          <span>Last updated: {{ realTimeMetrics[0]?.lastUpdated | date:'short' }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading dashboard data...</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div *ngIf="!loading" class="dashboard-content">
+    <!-- Stats Cards -->
+    <section class="stats-section">
+      <app-stats-cards [realTimeMetrics]="realTimeMetrics" [dashboardStats]="dashboardStats"></app-stats-cards>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+      <div class="section-header">
+        <h2>Analytics & Insights</h2>
+        <p>Real-time data visualization and performance metrics</p>
+      </div>
+      <app-charts></app-charts>
+    </section>
+
+    <!-- Bottom Grid -->
+    <section class="bottom-grid">
+      <!-- Player List -->
+      <div class="grid-item">
+        <div class="section-header">
+          <h3>Top Players</h3>
+          <p>Most active players this week</p>
+        </div>
+        <app-player-list></app-player-list>
+      </div>
+
+      <!-- Recommendations -->
+      <div class="grid-item">
+        <div class="section-header">
+          <h3>Game Recommendations</h3>
+          <p>Personalized suggestions based on player behavior</p>
+        </div>
+        <app-recommendations></app-recommendations>
+      </div>
+    </section>
+  </div>
+</div>

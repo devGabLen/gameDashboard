@@ -1,0 +1,50 @@
+<div class="charts-container">
+  <!-- Chart.js Charts Grid -->
+  <div class="chartjs-grid">
+    <!-- Revenue Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Revenue Analytics</h3>
+        <p>Monthly revenue trends and performance metrics</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas #revenueChart></canvas>
+      </div>
+    </div>
+
+    <!-- Activity Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Player Engagement</h3>
+        <p>Weekly player activity and user growth patterns</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas #activityChart></canvas>
+      </div>
+    </div>
+
+    <!-- Genre Distribution Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3>Genre Popularity</h3>
+        <p>Distribution of games across different genres</p>
+      </div>
+      <div class="chart-wrapper">
+        <canvas #genreChart></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- D3.js Interactive Chart -->
+  <div class="d3-chart-section">
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <h3>Real-time Activity Monitor</h3>
+        <p>Interactive D3.js visualization of live player activity</p>
+      </div>
+      <div class="d3-chart-wrapper">
+        <div #d3Chart class="d3-chart"></div>
+      </div>
+    </div>
+  </div>
+</div>

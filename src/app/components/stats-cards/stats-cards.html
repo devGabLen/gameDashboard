@@ -1,0 +1,90 @@
+<div class="stats-cards-container">
+  <!-- Real-time Metrics Cards -->
+  <div class="metrics-grid">
+    <div *ngFor="let metric of realTimeMetrics" class="metric-card" [class]="'trend-' + metric.trend">
+      <div class="metric-header">
+        <h3 class="metric-title">{{ metric.name }}</h3>
+        <div class="trend-indicator" [style.color]="getTrendColor(metric.trend)">
+          <span class="trend-icon">{{ getTrendIcon(metric.trend) }}</span>
+          <span class="trend-value">{{ metric.change > 0 ? '+' : '' }}{{ metric.change.toFixed(1) }}%</span>
+        </div>
+      </div>
+      
+      <div class="metric-value">
+        <span class="value">{{ metric.unit === '$' ? formatCurrency(metric.value) : formatNumber(metric.value) }}</span>
+        <span class="unit">{{ metric.unit }}</span>
+      </div>
+      
+      <div class="metric-footer">
+        <span class="last-updated">{{ metric.lastUpdated | date:'HH:mm:ss' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Stats Cards -->
+  <div *ngIf="dashboardStats" class="dashboard-stats-grid">
+    <div class="stat-card primary">
+      <div class="stat-icon">🎮</div>
+      <div class="stat-content">
+        <h4>Total Games</h4>
+        <p class="stat-value">{{ formatNumber(dashboardStats.totalGames) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card secondary">
+      <div class="stat-icon">👥</div>
+      <div class="stat-content">
+        <h4>Total Players</h4>
+        <p class="stat-value">{{ formatNumber(dashboardStats.totalPlayers) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon">💰</div>
+      <div class="stat-content">
+        <h4>Total Revenue</h4>
+        <p class="stat-value">{{ formatCurrency(dashboardStats.totalRevenue) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-content">
+        <h4>Average Rating</h4>
+        <p class="stat-value">{{ dashboardStats.averageRating.toFixed(1) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card info">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-content">
+        <h4>Active Users</h4>
+        <p class="stat-value">{{ formatNumber(dashboardStats.activeUsers) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card accent">
+      <div class="stat-icon">🆕</div>
+      <div class="stat-content">
+        <h4>New Users Today</h4>
+        <p class="stat-value">{{ formatNumber(dashboardStats.newUsersToday) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card highlight">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-content">
+        <h4>Top Game</h4>
+        <p class="stat-value">{{ dashboardStats.topPerformingGame }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card trending">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <h4>Trending Genre</h4>
+        <p class="stat-value">{{ dashboardStats.trendingGenre }}</p>
+      </div>
+    </div>
+  </div>
+</div>

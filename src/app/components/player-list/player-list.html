@@ -1,0 +1,55 @@
+<div class="player-list-container">
+  <div *ngIf="loading" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Loading top players...</p>
+  </div>
+
+  <div *ngIf="!loading" class="players-list">
+    <div *ngFor="let player of topPlayers; let i = index" class="player-card" [class]="'rank-' + (i + 1)">
+      <div class="player-rank">
+        <span class="rank-icon">{{ getRankIcon(i) }}</span>
+        <span class="rank-number">#{{ i + 1 }}</span>
+      </div>
+
+      <div class="player-avatar">
+        <img [src]="player.avatar" [alt]="player.username + ' avatar'" class="avatar-img">
+        <div class="level-badge" [style.background-color]="getLevelColor(player.level)">
+          {{ player.level }}
+        </div>
+      </div>
+
+      <div class="player-info">
+        <h4 class="player-name">{{ player.username }}</h4>
+        <p class="player-stats">
+          <span class="stat">
+            <i class="icon">🎮</i>
+            {{ player.gamesPlayed }} games
+          </span>
+          <span class="stat">
+            <i class="icon">⏱️</i>
+            {{ formatPlayTime(player.totalPlayTime) }}
+          </span>
+          <span class="stat">
+            <i class="icon">✅</i>
+            {{ player.gamesCompleted }} completed
+          </span>
+        </p>
+        <div class="player-genre">
+          <span class="genre-tag">{{ player.favoriteGenre }}</span>
+        </div>
+      </div>
+
+      <div class="player-achievements">
+        <div class="achievement-count">
+          <i class="icon">🏆</i>
+          {{ player.achievements.length }} achievements
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && topPlayers.length === 0" class="empty-state">
+    <div class="empty-icon">👥</div>
+    <p>No players found</p>
+  </div>
+</div>

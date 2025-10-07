@@ -1,0 +1,11 @@
+<div class="theme-toggle" (click)="toggleTheme()" [class.dark-mode]="isDarkMode">
+  <div class="toggle-track">
+    <div class="toggle-thumb">
+      <div class="toggle-icon">
+        <span *ngIf="!isDarkMode" class="sun-icon">☀️</span>
+        <span *ngIf="isDarkMode" class="moon-icon">🌙</span>
+      </div>
+    </div>
+  </div>
+  <span class="toggle-label">{{ isDarkMode ? 'Modo Oscuro' : 'Modo Claro' }}</span>
+</div>

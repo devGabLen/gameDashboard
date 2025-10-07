@@ -1,0 +1,79 @@
+<div class="recommendations-container">
+  <div *ngIf="loading" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Loading recommendations...</p>
+  </div>
+
+  <div *ngIf="!loading" class="recommendations-list">
+    <div *ngFor="let recommendation of recommendations; let i = index" class="recommendation-card">
+      <div class="game-image">
+        <img 
+          [src]="getGameForRecommendation(recommendation)?.imageUrl" 
+          [alt]="getGameForRecommendation(recommendation)?.title + ' cover'"
+          class="cover-img"
+        >
+        <div class="score-badge" [style.background-color]="getScoreColor(recommendation.score)">
+          {{ formatScore(recommendation.score) }}
+        </div>
+      </div>
+
+      <div class="recommendation-content">
+        <div class="game-header">
+          <h4 class="game-title">{{ getGameForRecommendation(recommendation)?.title }}</h4>
+          <div class="game-meta">
+            <span class="genre">{{ getGameForRecommendation(recommendation)?.genre }}</span>
+            <span class="platform">{{ getGameForRecommendation(recommendation)?.platform?.join(', ') }}</span>
+          </div>
+        </div>
+
+        <div class="recommendation-reason">
+          <div class="reason-icon">{{ getReasonIcon(recommendation.reason) }}</div>
+          <div class="reason-text">
+            <p class="reason-title">{{ recommendation.reason }}</p>
+            <div class="based-on">
+              <span class="based-on-label">Based on:</span>
+              <span class="based-on-items">{{ recommendation.basedOn.join(', ') }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-details">
+          <div class="detail-item">
+            <span class="detail-label">Rating:</span>
+            <div class="rating">
+              <span class="rating-value">{{ getGameForRecommendation(recommendation)?.rating }}</span>
+              <span class="rating-stars">⭐</span>
+            </div>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Price:</span>
+            <span class="price">${{ getGameForRecommendation(recommendation)?.price }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Difficulty:</span>
+            <span class="difficulty" [class]="'difficulty-' + getGameForRecommendation(recommendation)?.difficulty?.toLowerCase()">
+              {{ getGameForRecommendation(recommendation)?.difficulty }}
+            </span>
+          </div>
+        </div>
+
+        <div class="recommendation-actions">
+          <button class="action-btn primary">
+            <i class="icon">🎮</i>
+            View Details
+          </button>
+          <button class="action-btn secondary">
+            <i class="icon">❤️</i>
+            Add to Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && recommendations.length === 0" class="empty-state">
+    <div class="empty-icon">🎯</div>
+    <p>No recommendations available</p>
+    <small>Complete your profile to get personalized game suggestions</small>
+  </div>
+</div>
